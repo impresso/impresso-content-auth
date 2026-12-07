@@ -39,7 +39,7 @@ def validate_jwt(
         )
         return cast(Dict[str, Any], payload)
     except jwt.ExpiredSignatureError:
-        logger.warning("JWT validation failed: token has expired")
+        logger.info("JWT validation failed: token has expired")
         return None
     except jwt.InvalidTokenError as e:
         logger.warning("JWT validation failed: %s", str(e))

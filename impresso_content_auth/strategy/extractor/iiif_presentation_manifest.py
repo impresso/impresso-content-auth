@@ -67,7 +67,7 @@ class IIIFPresentationManifestExtractor(Generic[T], TokenExtractorStrategy[BitMa
         # Extract file URL from the request
         file_url = self.url_extractor_func(request)
         if not file_url:
-            logger.debug("No file URL extracted from request")
+            logger.info("No file URL extracted from request")
             return None
 
         # Get manifest URL by replacing the file path with manifest path
@@ -78,7 +78,7 @@ class IIIFPresentationManifestExtractor(Generic[T], TokenExtractorStrategy[BitMa
             # Download and parse the manifest
             manifest = await self._fetch_manifest(manifest_url)
             if not manifest:
-                logger.debug("No manifest found at '%s'", manifest_url)
+                logger.info("No manifest found at '%s'", manifest_url)
                 return None
 
             # Extract bitmap from manifest metadata
@@ -87,7 +87,7 @@ class IIIFPresentationManifestExtractor(Generic[T], TokenExtractorStrategy[BitMa
                 logger.debug("Extracted bitmap: %s", bitmap)
                 return BitMask64(bitmap)
             else:
-                logger.debug("No bitmap found in manifest metadata: %s", manifest)
+                logger.info("No bitmap found in manifest metadata: %s", manifest)
                 return None
 
         except (httpx.RequestError, httpx.HTTPStatusError) as e:

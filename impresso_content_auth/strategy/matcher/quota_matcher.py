@@ -59,7 +59,7 @@ class QuotaMatcher:
 
             # Check if both were extracted
             if not user_id or not doc_id:
-                logger.warning(
+                logger.info(
                     "Failed to extract user ID or document ID from request (user_id=%s, doc_id=%s)",
                     user_id,
                     doc_id,

@@ -130,8 +130,18 @@ async def auth_check(request: Request, check_quota: bool) -> Response:
         client_token_extractor(request),
         resource_token_extractor(request),
     )
-    logger.debug("Extracted client token: %s using %s (%s)", client_token, client_token_extractor, client_token_extractor_name)
-    logger.debug("Extracted resource token: %s using %s (%s)", resource_token, resource_token_extractor, resource_token_extractor_name)
+    logger.debug(
+        "Extracted client token (%s) using %s (%s)",
+        type(client_token).__name__ if client_token is not None else "None",
+        client_token_extractor,
+        client_token_extractor_name,
+    )
+    logger.debug(
+        "Extracted resource token (%s) using %s (%s)",
+        type(resource_token).__name__ if resource_token is not None else "None",
+        resource_token_extractor,
+        resource_token_extractor_name,
+    )
 
     if client_token is None or resource_token is None:
         # If either token is None, we can't proceed with the comparison

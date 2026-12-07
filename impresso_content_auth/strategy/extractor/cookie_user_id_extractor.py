@@ -55,7 +55,7 @@ class CookieUserIdExtractor(TokenExtractorStrategy[Optional[str]]):
         # Get the cookie from the request
         cookie_value = request.cookies.get(self.cookie_name)
         if not cookie_value:
-            logger.warning("Cookie '%s' not found in request", self.cookie_name)
+            logger.info("Cookie '%s' not found in request", self.cookie_name)
             return None
 
         # Get audience from the request
@@ -80,7 +80,7 @@ class CookieUserIdExtractor(TokenExtractorStrategy[Optional[str]]):
             verify_audience=self.verify_audience,
         )
         if not token_content:
-            logger.warning(
+            logger.debug(
                 "Failed to validate JWT token from cookie '%s'", self.cookie_name
             )
             return None
@@ -88,7 +88,7 @@ class CookieUserIdExtractor(TokenExtractorStrategy[Optional[str]]):
         # Extract the user ID from the `sub` claim
         user_id: str | None = token_content.get("sub")
         if not user_id:
-            logger.warning("User ID ('sub' claim) not found in validated token")
+            logger.info("User ID ('sub' claim) not found in validated token")
             return None
 
         logger.debug("Successfully extracted user ID from cookie '%s'", self.cookie_name)

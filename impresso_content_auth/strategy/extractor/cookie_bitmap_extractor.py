@@ -56,7 +56,7 @@ class CookieBitmapExtractor(TokenExtractorStrategy[Optional[BitMask64]]):
         # Get the cookie from the request
         cookie_value = request.cookies.get(self.cookie_name)
         if not cookie_value:
-            logger.warning("Cookie '%s' not found in request", self.cookie_name)
+            logger.info("Cookie '%s' not found in request", self.cookie_name)
             return None
 
         # Get audience from the request
@@ -81,7 +81,7 @@ class CookieBitmapExtractor(TokenExtractorStrategy[Optional[BitMask64]]):
             verify_audience=self.verify_audience,
         )
         if not token_content:
-            logger.warning(
+            logger.debug(
                 "Failed to validate JWT token from cookie '%s'", self.cookie_name
             )
             return None
@@ -89,7 +89,7 @@ class CookieBitmapExtractor(TokenExtractorStrategy[Optional[BitMask64]]):
         # Extract the bitmap from the token content
         bitmap = get_bitmap(token_content, key=self.bitmap_key)
         if bitmap is None:
-            logger.warning(
+            logger.info(
                 "Bitmap with key '%s' not found in validated token", self.bitmap_key
             )
             return None
