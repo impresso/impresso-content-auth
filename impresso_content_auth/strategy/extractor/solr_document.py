@@ -62,7 +62,7 @@ class SolrDocumentExtractor(Generic[T], TokenExtractorStrategy[BitMask64]):
         # Extract document ID from the request URL
         doc_id = self.id_extractor_func(request)
         if not doc_id:
-            logger.debug("No document ID extracted from request URL")
+            logger.info("No document ID extracted from request URL")
             return None
 
         try:
@@ -78,7 +78,7 @@ class SolrDocumentExtractor(Generic[T], TokenExtractorStrategy[BitMask64]):
             # Extract document from response
             docs = response.get("response", {}).get("docs", [])
             if not docs:
-                logger.debug("No document found with ID '%s'", doc_id)
+                logger.info("No document found with ID '%s'", doc_id)
                 return None
 
             # Extract token from document

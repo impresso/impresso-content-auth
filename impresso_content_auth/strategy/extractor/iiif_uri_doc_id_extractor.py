@@ -35,7 +35,7 @@ class IIIFUriDocIdExtractor(TokenExtractorStrategy[Optional[str]]):
             if doc_id:
                 logger.debug("Successfully extracted document ID from IIIF URI: %s", doc_id)
             else:
-                logger.warning("Failed to extract document ID from IIIF URI")
+                logger.info("Failed to extract document ID from IIIF URI")
             return doc_id
         except Exception as e:
             logger.error("Error extracting document ID from IIIF URI: %s", str(e))
